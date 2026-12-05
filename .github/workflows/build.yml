@@ -7,7 +7,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * 0"  # Weekly on Sunday at midnight UTC
+    - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
 
 env:
   SERVE_DOMAIN: https://localhost/
@@ -35,7 +35,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       # Download the latest commit from the master branch
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # Set up QEMU
       - id: qemu
