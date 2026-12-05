@@ -11,7 +11,7 @@ dependencies = [
   "pillow",
   "python-dotenv",
   "python-multipart",
-  "sentry-sdk[fastapi]",
+  "sentry-sdk",
   "uvicorn[standard]",
 ]
 
@@ -27,27 +27,27 @@ lint.isort.required-imports = ["from __future__ import annotations"]
 lint.isort.force-single-line = true
 
 lint.ignore = [
-  "CPY001", # Checks for the absence of copyright notices within Python files.
-  "D100",   # Checks for undocumented public module definitions.
-  "D104",   # Checks for undocumented public package definitions.
+  "missing-copyright-notice",    # Checks for the absence of copyright notices within Python files.
+  "undocumented-public-module",  # Checks for undocumented public module definitions.
+  "undocumented-public-package", # Checks for undocumented public package definitions.
 
   # Conflicting lint rules when using Ruff's formatter
   # https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
-  "COM812", # Checks for the absence of trailing commas.
-  "COM819", # Checks for the presence of prohibited trailing commas.
-  "D206",   # Checks for docstrings that are indented with tabs.
-  "D300",   # Checks for docstrings that use '''triple single quotes''' instead of """triple double quotes""".
-  "E111",   # Checks for indentation with a non-multiple of 4 spaces.
-  "E114",   # Checks for indentation of comments with a non-multiple of 4 spaces.
-  "E117",   # Checks for over-indented code.
-  "ISC001", # Checks for implicitly concatenated strings on a single line.
-  "ISC002", # Checks for implicitly concatenated strings that span multiple lines.
-  "Q000",   # Checks for inline strings that use single quotes or double quotes, depending on the value of the lint.flake8-quotes.inline-quotes option.
-  "Q001",   # Checks for multiline strings that use single quotes or double quotes, depending on the value of the lint.flake8-quotes.multiline-quotes setting.
-  "Q002",   # Checks for docstrings that use single quotes or double quotes, depending on the value of the lint.flake8-quotes.docstring-quotes setting.
-  "Q003",   # Checks for strings that include escaped quotes, and suggests changing the quote style to avoid the need to escape them.
-  "W191",   # Checks for indentation that uses tabs.
+  "missing-trailing-comma",                    # Checks for the absence of trailing commas.
+  "prohibited-trailing-comma",                 # Checks for the presence of prohibited trailing commas.
+  "docstring-tab-indentation",                 # Checks for docstrings that are indented with tabs.
+  "triple-single-quotes",                      # Checks for docstrings that use '''triple single quotes''' instead of """triple double quotes""".
+  "indentation-with-invalid-multiple",         # Checks for indentation with a non-multiple of 4 spaces.
+  "indentation-with-invalid-multiple-comment", # Checks for indentation of comments with a non-multiple of 4 spaces.
+  "over-indented",                             # Checks for over-indented code.
+  "single-line-implicit-string-concatenation", # Checks for implicitly concatenated strings on a single line.
+  "multi-line-implicit-string-concatenation",  # Checks for implicitly concatenated strings that span multiple lines.
+  "bad-quotes-inline-string",                  # Checks for inline strings that use single quotes or double quotes, depending on the value of the lint.flake8-quotes.inline-quotes option.
+  "bad-quotes-multiline-string",               # Checks for multiline strings that use single quotes or double quotes, depending on the value of the lint.flake8-quotes.multiline-quotes setting.
+  "bad-quotes-docstring",                      # Checks for docstrings that use single quotes or double quotes, depending on the value of the lint.flake8-quotes.docstring-quotes setting.
+  "avoidable-escaped-quote",                   # Checks for strings that include escaped quotes, and suggests changing the quote style to avoid the need to escape them.
+  "tab-indentation",                           # Checks for indentation that uses tabs.
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101", "D103", "PLR2004"]
+"tests/*" = ["assert", "undocumented-public-function", "magic-value-comparison"]

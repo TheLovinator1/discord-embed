@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import logging
 import os
 from pathlib import Path
@@ -36,7 +36,7 @@ sentry_dsn: str = os.environ.get("SENTRY_DSN", default_dsn)
 if sentry_dsn:
     import sentry_sdk
 
-    sentry_sdk.init(dsn=sentry_dsn, send_default_pii=True)
+    sentry_sdk.init(dsn=sentry_dsn)
 
 app: FastAPI = FastAPI(
     title="discord-nice-embed",
@@ -102,11 +102,11 @@ def video_resolution(path_to_video: str) -> tuple[int, int]:
     Args:
         path_to_video: Path to the video file.
 
-    Raises:
-        ValueError: If the video file cannot be opened.
-
     Returns:
         Returns video resolution as a tuple (width, height).
+
+    Raises:
+        ValueError: If the video file cannot be opened.
     """
     container: InputContainer = av.open(path_to_video)
 
@@ -152,11 +152,11 @@ def do_things(file: UploadFile) -> str:
     Args:
         file: Our uploaded file.
 
-    Raises:
-        ValueError: If the filename is None.
-
     Returns:
         Returns URL for video.
+
+    Raises:
+        ValueError: If the filename is None.
     """
     if file.filename is None:
         msg = "Filename is None"
@@ -294,7 +294,7 @@ def generate_html_for_videos(
     Returns:
         Returns HTML for video.
     """
-    time_now: datetime.datetime = datetime.datetime.now(tz=datetime.timezone.utc)
+    time_now: dt.datetime = dt.datetime.now(tz=dt.timezone.utc)
     time_now_str: str = time_now.strftime("%Y-%m-%d %H:%M:%S %Z")
 
     video_html: str = f"""
