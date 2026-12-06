@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # Set up uv for Python dependency management
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         id: setup-uv
         with:
           enable-cache: true
